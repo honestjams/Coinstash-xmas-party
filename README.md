@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎄 Coinstash Xmas Party 2026
 
-## Getting Started
+The party app for the Coinstash Christmas party: **Thu 11 Dec 2026, 10:00am AEST**.
 
-First, run the development server:
+Staff log in with their `@coinstash.com.au` email to:
+
+- 🎁 **Secret Santa** (live now): see who you're buying for, read their wishlist and tick off "gift bought"
+- 🏆 **Award voting**: Whale of the Year, Paper Hands, Gas Fee Award… *(coming)*
+- 🧠 **Coinstash Quiz**: live, host-run, big-screen mode *(coming)*
+- 📸 **Photo Bingo**, timed **Drops** and a **Sats leaderboard** *(coming)*
+
+## Stack
+
+| | |
+|---|---|
+| Framework | Next.js 16 (App Router, Cache Components), TypeScript |
+| Styling | Tailwind CSS v4 + Framer Motion |
+| Backend | Supabase (Postgres, Auth, RLS) |
+| Hosting | Vercel |
+
+## Local development
 
 ```bash
+cp .env.example .env.local   # fill in the publishable key from Supabase → Settings → API
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## How access is enforced
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Staff only:** a trigger on `auth.users` rejects any email that isn't `@coinstash.com.au`. The sign-up form checks too, but the database is the source of truth.
+- **Admin:** `josh@coinstash.com.au` is made admin on sign-up. Users can't change their own `role` (enforced with column-level grants).
+- **Secret Santa privacy:** row-level security means you can only read *your own* pairing. Admins run the draw via `run_santa_draw()` but can't see who has whom.
+- **The draw:** shuffles everyone who opted in into one single loop (A→B→C→…→A). Nobody draws themselves, and with 3+ people nobody ends up in a two-person swap.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Database
 
-## Learn More
+Migrations live in `supabase/migrations/`. After changing the schema, regenerate types:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx supabase gen types typescript --project-id yfcoczniutsvfntehwqj > src/types/database.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Branching
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `main`: production (auto-deploys on Vercel)
+- `develop`: staging/preview
+- `feature/*`, `fix/*`, `chore/*`: PR into `develop`

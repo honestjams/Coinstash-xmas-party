@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
+/* Class-based dark mode so users can toggle (defaults to their OS setting). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =====================================================================
+   Design tokens — swap these for official Coinstash brand values.
+   ===================================================================== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f6;
+  --text: #0b1020;
+  --muted: #5b6478;
+  --border: #e1e5ee;
+
+  --primary: #00a876;      /* "stash" green — bullish + festive */
+  --primary-fg: #ffffff;
+  --accent: #e0303f;       /* Christmas red — also "bearish" red */
+  --gold: #c98a00;         /* Sats gold */
+  --glow: rgb(0 168 118 / 0.18);
+}
+
+.dark {
+  --bg: #070b14;
+  --surface: #0f1524;
+  --surface-2: #161e31;
+  --text: #f2f5fa;
+  --muted: #8b95ab;
+  --border: #1f2940;
+
+  --primary: #2ee6a6;
+  --primary-fg: #04120c;
+  --accent: #ff4d5e;
+  --gold: #ffc857;
+  --glow: rgb(46 230 166 / 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+
+  --animate-ticker: ticker 40s linear infinite;
+  --animate-shake: shake 0.4s ease-in-out;
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Subtle chart-grid backdrop — the app's "trading floor" signature. */
+.grid-bg {
+  background-image:
+    radial-gradient(60rem 30rem at 50% -10%, var(--glow), transparent 70%),
+    linear-gradient(to right, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Inputs ≥16px so iOS doesn't zoom on focus. */
+input, textarea, select {
+  font-size: 16px;
+}
+
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
