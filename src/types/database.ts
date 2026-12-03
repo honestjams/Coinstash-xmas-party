@@ -119,6 +119,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      admin_set_password: {
+        Args: { p_user_id: string; p_password: string };
+        Returns: undefined;
+      };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       run_santa_draw: { Args: { p_force?: boolean }; Returns: number };
       santa_summary: { Args: Record<PropertyKey, never>; Returns: Json };

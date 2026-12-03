@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { DrawButton, SettingsForm } from "@/components/admin/admin-forms";
+import { ResetPasswordButton } from "@/components/admin/reset-password-button";
 import { Avatar } from "@/components/ui/avatar";
 import { Card, Eyebrow } from "@/components/ui/card";
 import { PageEnter } from "@/components/ui/page-enter";
@@ -80,10 +81,14 @@ async function AdminContent() {
       </Card>
 
       <Card>
-        <h2 className="mb-3 font-display text-xl font-bold">👥 Staff ({staff?.length ?? 0})</h2>
+        <h2 className="font-display text-xl font-bold">👥 Staff ({staff?.length ?? 0})</h2>
+        <p className="mb-3 mt-1 text-sm text-muted">
+          Email confirmation is off, so check this list before the draw. Anyone you don&apos;t recognise shouldn&apos;t be here.
+        </p>
         <ul className="divide-y divide-border">
           {staff?.map((p) => (
-            <li key={p.id} className="flex items-center gap-3 py-2.5">
+            <li key={p.id} className="py-2.5">
+              <div className="flex items-center gap-3">
               <Avatar name={p.display_name} className="size-9 text-xs" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{p.display_name}</p>
@@ -97,6 +102,8 @@ async function AdminContent() {
               >
                 {p.santa_opt_in ? "In" : "Out"}
               </span>
+              </div>
+              {p.id !== profile.id ? <ResetPasswordButton userId={p.id} name={p.display_name} /> : null}
             </li>
           ))}
         </ul>

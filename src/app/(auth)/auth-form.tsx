@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FormMessage, Input, Label } from "@/components/ui/field";
 import type { AuthState } from "./actions";
 
-type Mode = "login" | "signup" | "forgot";
+type Mode = "login" | "signup";
 
 export function AuthForm({
   mode,
@@ -23,7 +23,7 @@ export function AuthForm({
     error: initialError,
   });
 
-  if (state.success && mode !== "login") {
+  if (state.success && mode === "signup") {
     return (
       <div className="space-y-4">
         <div className="text-5xl">📬</div>
@@ -69,8 +69,7 @@ export function AuthForm({
         />
       </div>
 
-      {mode !== "forgot" ? (
-        <div>
+      <div>
           <div className="flex items-baseline justify-between">
             <Label htmlFor="password">Password</Label>
             {mode === "login" ? (
@@ -89,12 +88,11 @@ export function AuthForm({
             required
           />
         </div>
-      ) : null}
 
       <FormMessage key={state.error}>{state.error}</FormMessage>
 
       <Button type="submit" loading={pending} className="w-full">
-        {mode === "login" ? "Log in" : mode === "signup" ? "Join the party" : "Send reset link"}
+        {mode === "login" ? "Log in" : "Join the party"}
       </Button>
     </form>
   );

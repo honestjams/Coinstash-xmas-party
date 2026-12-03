@@ -30,6 +30,7 @@ npm run dev
 
 - **Staff only:** a trigger on `auth.users` rejects any email that isn't `@coinstash.com.au`. The sign-up form checks too, but the database is the source of truth.
 - **Admin:** `josh@coinstash.com.au` is made admin on sign-up. Users can't change their own `role` (enforced with column-level grants).
+- **Email confirmation is off:** Supabase's built-in mailer only delivers to org members. Because of that, the admin page lists every sign-up so the admin can spot anyone who shouldn't be there, and locked-out staff ask the admin for a temporary password (`admin_set_password()`) instead of using an email reset.
 - **Secret Santa privacy:** row-level security means you can only read *your own* pairing. Admins run the draw via `run_santa_draw()` but can't see who has whom.
 - **The draw:** shuffles everyone who opted in into one single loop (A→B→C→…→A). Nobody draws themselves, and with 3+ people nobody ends up in a two-person swap.
 

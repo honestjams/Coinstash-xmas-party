@@ -81,24 +81,3 @@ export async function signup(_: AuthState, formData: FormData): Promise<AuthStat
     email,
   };
 }
-
-export async function requestPasswordReset(
-  _: AuthState,
-  formData: FormData,
-): Promise<AuthState> {
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  if (!isStaffEmail(email)) {
-    return { error: "Use your @coinstash.com.au email.", email };
-  }
-
-  const supabase = await createClient();
-  await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${await origin()}/auth/confirm?next=/reset-password`,
-  });
-
-  // Same message either way, so this can't be used to discover accounts.
-  return {
-    success: "If that account exists, a reset link is on its way.",
-    email,
-  };
-}

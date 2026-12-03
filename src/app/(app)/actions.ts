@@ -1,5 +1,6 @@
 "use server";
 
+import { randomInt } from "node:crypto";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { getMe } from "@/lib/data";
@@ -80,4 +81,16 @@ export async function saveSettings(_: ActionState, formData: FormData): Promise<
   if (error) return { error: "Couldn't save settings." };
   refresh();
   return { success: "Settings saved." };
+}
+
+const WORDS = ["HODL", "WAGMI", "MOON", "SATS", "WHALE", "PUMP", "STASH", "SANTA", "ELF", "BAUBLE"];
+
+/** Admin: give a locked-out staff member a temporary password to share in person/Slack. */
+export async function adminResetPassword(userId: string): Promise<ActionState & { password?: string }> {
+  const { supabase, profile } = await getMe();
+  if (profile.role !== "admin") return { error: "Admins only." };
+  const password = `${WORDS[randomInt(WORDS.length)]}-${randomInt(1000, 9999)}-${WORDS[randomInt(WORDS.length)]}-${randomInt(1000, 9999)}`;
+  const { error } = await supabase.rpc("admin_set_password", { p_user_id: userId, p_password: password });
+  if (error) return { error: error.message };
+  return { success: "Temporary password set.", password };
 }
