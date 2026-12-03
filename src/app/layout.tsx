@@ -20,6 +20,8 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Coinstash Xmas Party 2026",
   description: "Secret Santa, awards, quiz and photo bingo for the Coinstash crew.",
+  // Staff-only app: keep it out of search engines.
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
