@@ -94,3 +94,16 @@ export async function adminResetPassword(userId: string): Promise<ActionState & 
   if (error) return { error: error.message };
   return { success: "Temporary password set.", password };
 }
+
+// ---------- Awards (players) -------------------------------------------------
+
+export async function castVote(awardId: number, nomineeId: string): Promise<ActionState> {
+  const { supabase } = await getMe();
+  const { error } = await supabase.rpc("cast_award_vote", {
+    p_award_id: awardId,
+    p_nominee_id: nomineeId,
+  });
+  if (error) return { error: error.message };
+  refresh();
+  return { success: "Vote locked in 🗳️" };
+}

@@ -58,7 +58,7 @@ export async function signup(_: AuthState, formData: FormData): Promise<AuthStat
     email,
     password,
     options: {
-      emailRedirectTo: `${await origin()}/auth/confirm?next=/santa`,
+      emailRedirectTo: `${await origin()}/auth/confirm?next=/pending`,
       data: { display_name: displayName.slice(0, 60) },
     },
   });
@@ -73,8 +73,8 @@ export async function signup(_: AuthState, formData: FormData): Promise<AuthStat
     return { error: "Couldn't sign you up. Try again in a minute.", email };
   }
 
-  // Email confirmation off → we already have a session.
-  if (data.session) redirect("/santa");
+  // Email confirmation is off, so we already have a session → waiting room.
+  if (data.session) redirect("/pending");
 
   return {
     success: `Nearly there! We sent a confirmation link to ${email}. Open it on this device to finish.`,

@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils";
 const BASE = [
   { href: "/", label: "Home", icon: "🏠" },
   { href: "/santa", label: "Santa", icon: "🎁" },
+  { href: "/awards", label: "Awards", icon: "🏆" },
+  { href: "/quiz", label: "Quiz", icon: "🧠" },
   { href: "/me", label: "Me", icon: "🧑‍🎄" },
 ];
 

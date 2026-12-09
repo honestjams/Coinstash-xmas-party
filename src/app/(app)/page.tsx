@@ -36,8 +36,8 @@ export default function HomePage() {
             status="live"
           />
         </div>
-        <FeatureCard icon="🏆" title="Awards" body="Whale of the Year, Paper Hands & more." status="soon" />
-        <FeatureCard icon="🧠" title="The Quiz" body="Coinstash lore, crypto history, who said it." status="soon" />
+        <FeatureCard href="/awards" icon="🏆" title="Awards" body="Vote now: Whale of the Year, Paper Hands & more." status="live" />
+        <FeatureCard href="/quiz" icon="🧠" title="The Quiz" body="Live on the day. Fastest right answer scores most." status="live" />
         <FeatureCard icon="📸" title="Photo Bingo" body="Laser eyes. Food candlesticks. Proof or it didn't happen." status="soon" />
         <FeatureCard icon="📈" title="Sats Leaderboard" body="Every challenge earns Sats. Top Stasher wins." status="soon" />
       </section>

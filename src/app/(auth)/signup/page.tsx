@@ -9,7 +9,7 @@ export default function SignupPage() {
         Get your <span className="text-primary">party pass</span> 🎟️
       </h1>
       <p className="mt-3 text-muted">
-        Coinstash staff only. You&apos;ll need your <strong className="text-text">@coinstash.com.au</strong> email.
+        Coinstash staff only. Use your <strong className="text-text">@coinstash.com.au</strong> email. Josh approves every sign-up before you&apos;re in.
       </p>
       <div className="mt-8">
         <AuthForm mode="signup" action={signup} />

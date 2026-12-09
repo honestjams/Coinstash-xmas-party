@@ -32,6 +32,8 @@ async function LoginForm({ searchParams }: Pick<PageProps<"/login">, "searchPara
   const linkError =
     params.error === "link"
       ? "That link has expired or was already used. Log in or request a new one."
-      : undefined;
+      : params.error === "removed"
+        ? "That account has been removed. If that's a mistake, message Josh."
+        : undefined;
   return <AuthForm mode="login" action={login} next={next} initialError={linkError} />;
 }
