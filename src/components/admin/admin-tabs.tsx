@@ -10,12 +10,13 @@ const TABS = [
   { href: "/admin/santa", label: "Santa", icon: "🎁" },
   { href: "/admin/awards", label: "Awards", icon: "🏆" },
   { href: "/admin/quiz", label: "Quiz", icon: "🧠" },
+  { href: "/admin/game", label: "Game", icon: "🎮" },
 ];
 
 export function AdminTabs() {
   const path = usePathname();
   return (
-    <nav className="mt-4 grid grid-cols-4 gap-1 rounded-2xl border border-border bg-surface p-1">
+    <nav className="mt-4 grid grid-cols-5 gap-1 rounded-2xl border border-border bg-surface p-1">
       {TABS.map((t) => {
         const active = t.href === "/admin" ? path === "/admin" : path.startsWith(t.href);
         return (
@@ -23,7 +24,7 @@ export function AdminTabs() {
             key={t.href}
             href={t.href}
             className={cn(
-              "relative flex min-h-11 items-center justify-center gap-1 rounded-xl text-sm font-semibold",
+              "relative flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold sm:flex-row sm:gap-1 sm:text-sm",
               active ? "text-primary-fg" : "text-muted",
             )}
           >

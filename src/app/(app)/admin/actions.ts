@@ -119,3 +119,92 @@ export async function deleteQuestion(id: number): Promise<ActionState> {
   refresh();
   return { success: "Question deleted." };
 }
+
+// ---------- Game day --------------------------------------------------------
+
+export async function updateDropTimes(id: number, opensAt: string | null, closesAt: string | null): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  if (!opensAt) return { error: "Opening time is required." };
+  if (closesAt && new Date(closesAt) <= new Date(opensAt)) return { error: "Closing time must be after opening." };
+  const { error } = await supabase.from("drops").update({ opens_at: opensAt, closes_at: closesAt }).eq("id", id);
+  if (error) return { error: error.message };
+  refresh();
+  return { success: "Times saved." };
+}
+
+export async function openDropNow(id: number, closesAt: string | null): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const now = new Date();
+  // Keep the close time if it's still in the future, otherwise give it 30 min.
+  const close = closesAt && new Date(closesAt) > now ? closesAt : new Date(now.getTime() + 30 * 60_000).toISOString();
+  const { error } = await supabase
+    .from("drops")
+    .update({ opens_at: now.toISOString(), closes_at: close })
+    .eq("id", id);
+  if (error) return { error: error.message };
+  refresh();
+  return { success: "Open now." };
+}
+
+export async function closeDropNow(id: number, opensAt: string): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const now = new Date();
+  const opens = new Date(opensAt) < now ? opensAt : new Date(now.getTime() - 60_000).toISOString();
+  const { error } = await supabase.from("drops").update({ opens_at: opens, closes_at: now.toISOString() }).eq("id", id);
+  if (error) return { error: error.message };
+  refresh();
+  return { success: "Closed." };
+}
+
+export async function settleDrop(_: ActionState, formData: FormData): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const id = Number(formData.get("drop_id"));
+  const raw = String(formData.get("answer") ?? "").replace(/[$,\s]/g, "");
+  const answer = Number(raw);
+  if (!raw || !Number.isFinite(answer)) return { error: "Enter the real answer as a number." };
+  const { data, error } = await supabase.rpc("drop_settle", { p_drop_id: id, p_answer: answer });
+  if (error) return { error: error.message };
+  refresh();
+  return { success: `Settled. Paid out ${data} people 💸` };
+}
+
+export async function unsettleDrop(id: number): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const { error } = await supabase.rpc("drop_unsettle", { p_drop_id: id });
+  if (error) return { error: error.message };
+  refresh();
+  return { success: "Payouts reversed. Settle again with the right answer." };
+}
+
+export async function giveSats(_: ActionState, formData: FormData): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const userId = String(formData.get("user_id") ?? "");
+  const amount = Math.trunc(Number(formData.get("amount")));
+  const reason = String(formData.get("reason") ?? "").trim();
+  if (!userId) return { error: "Pick someone." };
+  if (!amount) return { error: "Enter an amount (negative to take Sats away)." };
+  const { error } = await supabase.rpc("admin_give_sats", { p_user_id: userId, p_amount: amount, p_reason: reason });
+  if (error) return { error: error.message };
+  refresh();
+  return { success: `${amount > 0 ? "Sent" : "Took"} ${Math.abs(amount).toLocaleString()} sats ${amount > 0 ? "🪙" : "📉"}` };
+}
+
+export async function deleteSats(id: number): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const { error } = await supabase.rpc("admin_delete_sats", { p_id: id });
+  if (error) return { error: error.message };
+  refresh();
+  return {};
+}
+
+export async function removeBingoPhoto(userId: string, promptId: number): Promise<ActionState> {
+  const { supabase } = await getAdmin();
+  const { data: path, error } = await supabase.rpc("admin_remove_bingo_photo", {
+    p_user_id: userId,
+    p_prompt_id: promptId,
+  });
+  if (error) return { error: error.message };
+  if (path) await supabase.storage.from("bingo").remove([path]);
+  refresh();
+  return { success: "Photo removed." };
+}

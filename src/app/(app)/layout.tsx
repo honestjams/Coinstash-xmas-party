@@ -16,7 +16,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
       <main className="mx-auto w-full max-w-xl flex-1 px-5 pb-28 pt-2">{children}</main>
-      <Suspense fallback={<BottomNav isAdmin={false} />}>
+      <Suspense fallback={<div className="pb-safe fixed inset-x-0 bottom-0 z-40 h-16 border-t border-border bg-surface/90" />}>
         <Nav />
       </Suspense>
     </div>

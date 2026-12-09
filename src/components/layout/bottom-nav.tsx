@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 
 const BASE = [
   { href: "/", label: "Home", icon: "🏠" },
-  { href: "/santa", label: "Santa", icon: "🎁" },
-  { href: "/awards", label: "Awards", icon: "🏆" },
+  { href: "/bingo", label: "Bingo", icon: "📸" },
   { href: "/quiz", label: "Quiz", icon: "🧠" },
+  { href: "/leaderboard", label: "Board", icon: "📈" },
   { href: "/me", label: "Me", icon: "🧑‍🎄" },
 ];
 
