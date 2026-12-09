@@ -49,7 +49,7 @@ export default function HomePage() {
             status="live"
           />
         </div>
-        <FeatureCard href="/awards" icon="🏆" title="Awards" body="Whale of the Year, Paper Hands & more." status="live" />
+        <FeatureCard href="/awards" icon="🏆" title="Awards" body="MVP, Slack Legend, Snack Bandit & more." status="live" />
         <FeatureCard href="/missions" icon="🕵️" title="Missions" body="Three secret missions. Get caught in the act." status="live" />
         <FeatureCard href="/wall" icon="🖼️" title="Photo Wall" body="Every bingo photo from the day." status="live" />
         <FeatureCard href="/leaderboard" icon="📈" title="Leaderboard" body="Every challenge earns Sats. Top Stasher wins." status="live" />

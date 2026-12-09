@@ -5,7 +5,7 @@ The party app for the Coinstash Christmas party: **Thu 11 Dec 2026, 10:00am AEST
 Staff log in with their `@coinstash.com.au` email to:
 
 - 🎁 **Secret Santa** (live now): see who you're buying for, read their wishlist and tick off "gift bought"
-- 🏆 **The Stashies** (award voting): Whale of the Year, Paper Hands, Gas Fee Award… one vote per award, revealed one by one on the big screen
+- 🏆 **The Stashies** (award voting): MVP of 2026, Slack Legend, Snack Bandit, the "This Is Fine" Award… one vote per award, revealed one by one on the big screen
 - 🧠 **Coinstash Quiz**: live and host-run. Everyone answers on their phone, the question shows on the big screen, and faster right answers score more
 - 📸 **Photo Bingo**, timed **Drops** and a **Sats leaderboard** *(coming)*
 
